@@ -1,0 +1,16 @@
+# Loaded on top of the main application.yaml
+marketdata:
+  security:
+    users:
+      publisher:
+        password: test-password
+        roles: PUBLISHER
+      publisher2:
+        password: test-password
+        roles: PUBLISHER
+      subscriber:
+        password: test-password
+        roles: SUBSCRIBER
+  # A new empty folder for each Spring context, so tests neither read nor write the real saved prices,
+  # nor each other's
+  priceSnapshotDir: target/test-price-snapshots/${random.uuid}

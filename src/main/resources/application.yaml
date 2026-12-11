@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: market-data-cache
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+marketdata:
+  security:
+    users:
+      internal:
+        password: ${INTERNAL_PASSWORD:}
+        roles: PUBLISHER
+      bloomberg:
+        password: ${BLOOMBERG_PASSWORD:}
+        roles: PUBLISHER
+  # Required: the latest prices are saved here and loaded again at startup
+  priceSnapshotDir: ./data/prices
+  # Optional: uncomment to also append every published price to an audit journal
+#  priceJournalDir: ./data/journal

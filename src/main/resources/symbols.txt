@@ -1,0 +1,6 @@
+# Symbols to load into the cache at startup, one per line.
+AAPL
+MSFT
+GOOGL
+EURUSD
+BTCUSD
